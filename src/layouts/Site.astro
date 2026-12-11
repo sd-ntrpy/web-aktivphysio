@@ -1,0 +1,45 @@
+---
+import { telephone } from '../integrations';
+import '../site.css';
+
+const { title, description = 'Praxis für Physiotherapie und Osteopathie in Güstrow.' } = Astro.props;
+const menu = [
+  ['/physiotherapie.html', 'Physiotherapie'],
+  ['/osteopathie.html', 'Osteopathie'],
+  ['/team.html', 'Team'],
+  ['/kontakt.html', 'Kontakt'],
+];
+const canonical = new URL(Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | AktivPhysio Güstrow</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">Aktiv<span>Physio</span><small>Praxis in Güstrow</small></a>
+        <nav aria-label="Hauptnavigation">
+          {menu.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <a class="button button-outline" href="/termine.html">Termin vereinbaren</a>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div><strong>AktivPhysio</strong><br />Neukruger Straße 63 · 18273 Güstrow<br /><a href={telephone}>03843 4029794</a></div>
+        <nav aria-label="Weitere Seiten">
+          <a href="/links_jobs.html">Links und Jobs</a><a href="/presse.html">Presse</a>
+          <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

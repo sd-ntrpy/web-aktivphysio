@@ -1,0 +1,8 @@
+{
+  "name": "web-ap-2026-11",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.18.0" },
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "7.5.0" }
+}

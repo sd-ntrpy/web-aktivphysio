@@ -1,0 +1,48 @@
+---
+import Site from '../layouts/Site.astro';
+import { links, telephone } from '../integrations';
+---
+<Site title="Physiotherapie und Osteopathie" description="AktivPhysio in Güstrow. Physiotherapie, Osteopathie und Kontakt zur Praxis in der Neukruger Straße.">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Physiotherapie und Osteopathie in Güstrow</h1>
+        <p>Wir verbinden physiotherapeutische und osteopathische Behandlungskonzepte und begleiten Sie bei akuten Beschwerden und bei der Rückkehr zur Bewegung.</p>
+        <div class="actions">
+          <a class="button" href="/termine.html">Termin vereinbaren</a>
+          <a class="text-link" href={telephone}>03843 4029794</a>
+        </div>
+      </div>
+      <img src="/bilder/team-neu16.jpg" width="720" height="480" alt="Teamfoto der Praxis AktivPhysio" fetchpriority="high" />
+    </section>
+    <section class="section" aria-labelledby="leistungen">
+      <h2 id="leistungen">Unsere Leistungen</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Physiotherapie</h3>
+          <p>Behandlung bei orthopädischen Beschwerden sowie nach Operationen und Sportverletzungen.</p>
+          <a href="/physiotherapie.html">Zur Physiotherapie</a>
+        </article>
+        <article class="card">
+          <h3>Osteopathie</h3>
+          <p>Osteopathische Behandlung und Informationen zum Ablauf und zu den Kosten.</p>
+          <a href="/osteopathie.html">Zur Osteopathie</a>
+        </article>
+        <article class="card">
+          <h3>Prävention und Training</h3>
+          <p>Fragen Sie das Praxisteam, welche Möglichkeiten es nach Ihrer Behandlung gibt.</p>
+          <a href="/kontakt.html">Praxis kontaktieren</a>
+        </article>
+      </div>
+    </section>
+    {(links.whatsapp || links.group || links.instagram) && <section class="section social" aria-labelledby="praxis-infos">
+      <h2 id="praxis-infos">Praxis-Infos und Kursangebote</h2>
+      <ul>
+        {links.whatsapp && <li><a href={links.whatsapp}>WhatsApp-Kontakt</a></li>}
+        {links.group && <li><a href={links.group}>WhatsApp-Gruppe oder Kanal öffnen</a></li>}
+        {links.instagram && <li><a href={links.instagram}>AktivPhysio auf Instagram</a></li>}
+      </ul>
+      {(links.whatsapp || links.group) && <p>Bitte senden Sie über WhatsApp keine Befunde, Rezepte oder anderen vertraulichen Gesundheitsdaten.</p>}
+    </section>}
+  </div>
+</Site>

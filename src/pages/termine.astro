@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import { links, telephone } from '../integrations';
+---
+<Site title="Termin vereinbaren">
+  <section class="wrap section">
+    <h1>Termin vereinbaren</h1>
+    <p>Wählen Sie, wofür Sie einen Termin suchen.</p>
+    <div class="cards booking">
+      <article class="card">
+        <h2>Physiotherapie mit Rezept</h2>
+        <p>Für neue Termine mit Verordnung oder Fragen zur Physiotherapie.</p>
+        <a class="button" href={links.doctolib || telephone}>{links.doctolib ? 'Doctolib öffnen' : 'Praxis anrufen'}</a>
+      </article>
+      <article class="card">
+        <h2>Osteopathie und Selbstzahlerangebote</h2>
+        <p>Für Fragen zu Osteopathie, Prävention und Training.</p>
+        <a class="button" href={links.portal || telephone}>{links.portal ? 'Buchungsportal öffnen' : 'Praxis anrufen'}</a>
+      </article>
+    </div>
+    {(links.doctolib || links.portal) && <p>Die Online-Buchung öffnet die Website des jeweiligen Anbieters.</p>}
+  </section>
+</Site>

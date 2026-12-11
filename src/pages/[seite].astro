@@ -1,0 +1,29 @@
+---
+import Site from '../layouts/Site.astro';
+import titles from '../content/titles.json';
+
+export function getStaticPaths() {
+  const sources = import.meta.glob('../content/*.html', { eager: true, query: '?raw', import: 'default' });
+  return Object.entries(titles).map(([seite, title]) => ({
+    params: { seite },
+    props: { title, content: sources[`../content/${seite}.html`] as string },
+  }));
+}
+const { title, content } = Astro.props;
+---
+<Site title={title}>
+  <article class="wrap section prose">
+    <h1>{title}</h1>
+    <Fragment set:html={content} />
+    {Astro.params.seite === 'kontakt' && <>
+      <h2>Öffnungszeiten</h2>
+      <dl>
+        <dt>Montag bis Donnerstag</dt><dd>8:00–19:00 Uhr</dd>
+        <dt>Freitag</dt><dd>8:00–15:00 Uhr</dd>
+      </dl>
+      <p>Außerhalb der Öffnungszeiten nach telefonischer Vereinbarung.</p>
+      <p><a class="button" href="https://www.openstreetmap.org/search?query=Neukruger%20Stra%C3%9Fe%2063%2C%2018273%20G%C3%BCstrow">Adresse auf OpenStreetMap öffnen</a></p>
+    </>}
+    {['physiotherapie', 'osteopathie'].includes(Astro.params.seite ?? '') && <p><a class="button" href="/termine.html">Termin vereinbaren</a></p>}
+  </article>
+</Site>
