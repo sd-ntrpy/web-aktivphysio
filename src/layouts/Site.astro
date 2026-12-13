@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../site-path';
 import { telephone } from '../integrations';
 import '../site.css';
 
@@ -9,7 +10,9 @@ const menu = [
   ['/team.html', 'Team'],
   ['/kontakt.html', 'Kontakt'],
 ];
-const canonical = new URL(Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonicalPath = process.env.ASTRO_SITE_URL ? pathname : pathname.replace(/\.html$/, '');
+const canonical = new URL(canonicalPath, Astro.site);
 ---
 <!doctype html>
 <html lang="de">
@@ -24,11 +27,11 @@ const canonical = new URL(Astro.url.pathname === '/index.html' ? '/' : Astro.url
     <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">Aktiv<span>Physio</span><small>Praxis in Güstrow</small></a>
+        <a class="brand" href={sitePath('/')}>Aktiv<span>Physio</span><small>Praxis in Güstrow</small></a>
         <nav aria-label="Hauptnavigation">
-          {menu.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+          {menu.map(([href, label]) => <a href={sitePath(href)} aria-current={Astro.url.pathname === sitePath(href) ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <a class="button button-outline" href="/termine.html">Termin vereinbaren</a>
+        <a class="button button-outline" href={sitePath('/termine.html')}>Termin vereinbaren</a>
       </div>
     </header>
     <main id="inhalt"><slot /></main>
@@ -36,8 +39,8 @@ const canonical = new URL(Astro.url.pathname === '/index.html' ? '/' : Astro.url
       <div class="wrap footer-inner">
         <div><strong>AktivPhysio</strong><br />Neukruger Straße 63 · 18273 Güstrow<br /><a href={telephone}>03843 4029794</a></div>
         <nav aria-label="Weitere Seiten">
-          <a href="/links_jobs.html">Links und Jobs</a><a href="/presse.html">Presse</a>
-          <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+          <a href={sitePath('/links_jobs.html')}>Links und Jobs</a><a href={sitePath('/presse.html')}>Presse</a>
+          <a href={sitePath('/impressum.html')}>Impressum</a><a href={sitePath('/datenschutz.html')}>Datenschutz</a>
         </nav>
       </div>
     </footer>

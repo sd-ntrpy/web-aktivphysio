@@ -1,9 +1,10 @@
 ---
+import { sitePath } from '../site-path';
 import Site from '../layouts/Site.astro';
 ---
 <Site title="Seite nicht gefunden">
   <section class="wrap section">
     <h1>Seite nicht gefunden</h1>
-    <p><a href="/">Zur Startseite</a></p>
+    <p><a href={sitePath('/')}>Zur Startseite</a></p>
   </section>
 </Site>
