@@ -1,0 +1,68 @@
+---
+import { sitePath } from '../site-path';
+
+interface Props {
+  id: string;
+  name: string;
+  foto: string;
+  text: string;
+  bildRechts: boolean;
+}
+
+const { id, name, foto, text, bildRechts } = Astro.props;
+---
+<section id={id} tabindex="-1" aria-labelledby={`name-${id}`}
+  class:list={['teamkarte', { 'bild-rechts': bildRechts }]}>
+  <img src={sitePath(foto)} alt={`Porträt von ${name}`} width="150" height="200"
+    loading="lazy" decoding="async" />
+  <div class="biografie">
+    <h2 id={`name-${id}`}>{name}</h2>
+    <Fragment set:html={text} />
+  </div>
+</section>
+
+<style>
+  .teamkarte {
+    align-items: start;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    display: grid;
+    gap: clamp(1.25rem, 4vw, 2.75rem);
+    grid-template-areas: 'foto text';
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    scroll-margin-top: 1rem;
+  }
+  .teamkarte.bild-rechts {
+    grid-template-areas: 'text foto';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 10rem);
+  }
+  .teamkarte img {
+    border-radius: .55rem;
+    grid-area: foto;
+    width: 100%;
+  }
+  .biografie {
+    grid-area: text;
+    max-width: 66ch;
+    overflow-wrap: anywhere;
+  }
+  .biografie :global(p:last-child),
+  .biografie :global(ul:last-child) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 580px) {
+    .teamkarte,
+    .teamkarte.bild-rechts {
+      grid-template-areas: 'foto' 'text';
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .teamkarte img {
+      width: min(45%, 10rem);
+    }
+    .bild-rechts img {
+      justify-self: end;
+    }
+  }
+</style>

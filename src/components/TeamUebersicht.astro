@@ -1,0 +1,169 @@
+---
+import { sitePath } from '../site-path';
+import Teamkarte from './Teamkarte.astro';
+
+interface Props {
+  team: { id: string; vorname: string; foto: string }[];
+  inhalt: string;
+  ueberschriften: { slug: string; text: string }[];
+}
+
+const { team, inhalt, ueberschriften } = Astro.props;
+const sichtbar = inhalt.replace(/<!--[\s\S]*?-->/g, '');
+const abschnitte = [...sichtbar.matchAll(/<h2 id="([^"]+)">[\s\S]*?<\/h2>/g)];
+const einleitung = sichtbar.slice(0, abschnitte[0]?.index).trim();
+
+const profile = team.map((person) => {
+  const index = abschnitte.findIndex((abschnitt) => abschnitt[1] === person.id);
+  const abschnitt = abschnitte[index];
+  const name = ueberschriften.find(({ slug }) => slug === person.id)?.text;
+  if (!abschnitt || !name) {
+    throw new Error(`Für das Teamprofil "${person.id}" fehlt die passende Markdown-Überschrift.`);
+  }
+
+  return {
+    ...person,
+    name,
+    text: sichtbar.slice(abschnitt.index + abschnitt[0].length, abschnitte[index + 1]?.index),
+  };
+});
+---
+{einleitung && <Fragment set:html={einleitung} />}
+<section class="teamkarussell" data-teamkarussell aria-label="Team im Überblick">
+  <div class="steuerung" hidden>
+    <button type="button" class="button button-outline" data-zurueck aria-controls="teamfotos"
+      aria-label="Vorheriges Teamfoto" disabled>←</button>
+    <button type="button" class="button button-outline" data-weiter aria-controls="teamfotos"
+      aria-label="Nächstes Teamfoto">→</button>
+  </div>
+  <ul id="teamfotos" class="fotos" tabindex="0">
+    {profile.map(({ id, vorname, foto }) => (
+      <li>
+        <a href={`#${id}`}>
+          <img src={sitePath(foto)} alt="" width="150" height="200" decoding="async" />
+          <span>{vorname}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<div class="teamprofile">
+  {profile.map(({ id, name, foto, text }, index) => (
+    <Teamkarte {id} {name} {foto} {text} bildRechts={index % 2 === 1} />
+  ))}
+</div>
+
+<script>
+  const karussell = document.querySelector('[data-teamkarussell]');
+  const liste = karussell?.querySelector<HTMLUListElement>('ul');
+  const steuerung = karussell?.querySelector<HTMLElement>('.steuerung');
+  const zurueck = karussell?.querySelector<HTMLButtonElement>('[data-zurueck]');
+  const weiter = karussell?.querySelector<HTMLButtonElement>('[data-weiter]');
+
+  if (liste && steuerung && zurueck && weiter) {
+    const aktualisieren = () => {
+      const ende = liste.scrollWidth - liste.clientWidth;
+      steuerung.hidden = ende <= 1;
+      zurueck.disabled = liste.scrollLeft <= 1;
+      weiter.disabled = liste.scrollLeft >= ende - 1;
+    };
+
+    const verschieben = (richtung: number) => {
+      const [erstes, zweites] = Array.from(liste.querySelectorAll('li'));
+      if (erstes && zweites) {
+        const schritt = zweites.offsetLeft - erstes.offsetLeft;
+        liste.scrollBy({ left: schritt * richtung });
+      }
+    };
+
+    zurueck.addEventListener('click', () => verschieben(-1));
+    weiter.addEventListener('click', () => verschieben(1));
+    liste.addEventListener('scroll', aktualisieren, { passive: true });
+    new ResizeObserver(aktualisieren).observe(liste);
+    aktualisieren();
+  }
+</script>
+
+<style>
+  .teamkarussell {
+    margin-bottom: clamp(2rem, 5vw, 3.75rem);
+  }
+  .steuerung {
+    display: flex;
+    gap: .5rem;
+    justify-content: end;
+    margin-bottom: .65rem;
+  }
+  .steuerung[hidden] {
+    display: none;
+  }
+  .steuerung button {
+    cursor: pointer;
+    font: inherit;
+    min-width: 2.75rem;
+    padding: .35rem .7rem;
+  }
+  .steuerung button:disabled {
+    cursor: default;
+    opacity: .4;
+  }
+  .steuerung button:focus-visible,
+  .fotos:focus-visible {
+    outline: 3px solid #925820;
+    outline-offset: 4px;
+  }
+  .fotos {
+    display: grid;
+    gap: 1rem;
+    grid-auto-columns: calc((100% - 2rem) / 3);
+    grid-auto-flow: column;
+    list-style: none;
+    margin: 0;
+    overflow-x: auto;
+    padding: .35rem .35rem .65rem;
+    position: relative;
+    scroll-padding-inline: .35rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--line) transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fotos {
+      scroll-behavior: smooth;
+    }
+  }
+  .fotos li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .fotos a {
+    align-items: center;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    display: grid;
+    font-size: 1.1rem;
+    font-weight: 700;
+    gap: .6rem;
+    justify-items: center;
+    padding: 1rem;
+    text-decoration: none;
+  }
+  .fotos a:hover {
+    border-color: var(--accent);
+    text-decoration: underline;
+  }
+  .fotos img {
+    border-radius: .45rem;
+    width: min(100%, 8.5rem);
+  }
+  .teamprofile {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (max-width: 680px) {
+    .fotos {
+      grid-auto-columns: minmax(8rem, 56%);
+    }
+  }
+</style>

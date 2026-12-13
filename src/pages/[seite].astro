@@ -1,24 +1,40 @@
 ---
+import type { MarkdownInstance } from 'astro';
+import type { ComponentProps } from 'astro/types';
+import Leistungskarten from '../components/Leistungskarten.astro';
+import TeamUebersicht from '../components/TeamUebersicht.astro';
 import { sitePath } from '../site-path';
 import Site from '../layouts/Site.astro';
-import titles from '../content/titles.json';
 
-export function getStaticPaths() {
-  const sources = import.meta.glob('../content/*.html', { eager: true, query: '?raw', import: 'default' });
-  return Object.entries(titles).map(([seite, title]) => ({
-    params: { seite },
-    props: { title, content: sources[`../content/${seite}.html`] as string },
-  }));
+interface Frontmatter {
+  title: string;
+  leistungen?: ComponentProps<typeof Leistungskarten>['leistungen'];
+  team?: ComponentProps<typeof TeamUebersicht>['team'];
 }
-const { title, content } = Astro.props;
+
+export async function getStaticPaths() {
+  const sources = import.meta.glob<MarkdownInstance<Frontmatter>>('../content/*.md', { eager: true });
+  return Promise.all(Object.entries(sources).map(async ([path, page]) => ({
+    params: { seite: path.slice('../content/'.length, -'.md'.length) },
+    props: {
+      title: page.frontmatter.title,
+      leistungen: page.frontmatter.leistungen,
+      team: page.frontmatter.team,
+      ueberschriften: page.frontmatter.team ? page.getHeadings() : [],
+      content: await page.compiledContent(),
+    },
+  })));
+}
+const { title, leistungen, team, ueberschriften, content } = Astro.props;
 const html = content.replace(/(\b(?:href|src)=")(\/bilder\/[^"\s<>]+)/g, (_match: string, attribute: string, path: string) =>
   attribute + sitePath(path)
 );
 ---
 <Site title={title}>
-  <article class="wrap section prose">
+  <article class:list={['wrap section', { prose: !leistungen?.length && !team?.length }]}>
     <h1>{title}</h1>
-    <Fragment set:html={html} />
+    {team?.length ? <TeamUebersicht {team} inhalt={html} {ueberschriften} /> : <Fragment set:html={html} />}
+    {leistungen?.length ? <Leistungskarten leistungen={leistungen} /> : null}
     {Astro.params.seite === 'kontakt' && <>
       <h2>Öffnungszeiten</h2>
       <dl>

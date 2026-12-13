@@ -2,6 +2,8 @@
 
 Statische Astro-Migration der Praxiswebsite. Die bisherigen .html-Pfade bleiben erreichbar. Die Inhalte und Bilder stammen aus der öffentlich ausgelieferten Website. Die STRATO-Sicherung ist ein eigener Ordner außerhalb dieses Projekts.
 
+Die Unterseiten werden als Markdown in `src/content/` gepflegt. Der Titel steht im YAML-Frontmatter der jeweiligen Datei. Für die Teamseite bearbeite `src/content/team.md`.
+
 ## Lokal starten
 
 Im iCloud-Arbeitsordner startet das Skript die Produktionsvorschau aus einem temporären lokalen Build-Verzeichnis. Das vermeidet Probleme mit den von npm benötigten Symlinks auf FUSE.

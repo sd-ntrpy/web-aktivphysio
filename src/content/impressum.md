@@ -1,24 +1,25 @@
+---
+title: "Impressum"
+---
 
-<br>
-Praxis AktivPhysio<br>
-Neukruger Straße 63<br>
-18273 Güstrow<br>
-Telefon: +49 3843 4029794 <br>
+Praxis AktivPhysio\
+Neukruger Straße 63\
+18273 Güstrow\
+Telefon: +49 3843 4029794\
+E-Mail: aktivphysio2011@outlook.de
 
-E-Mail: aktivphysio2011@outlook.de <br>
+Internet: www.aktiv-physio-guestrow.de
 
-<br>
-Internet:   www.aktiv-physio-guestrow.de<br><br>
-<br>
-Inhaberin: Gritt Madla<br>
-<br>
-Steuer-Nr.: 086/247/05603<br><br><br>
+Inhaberin: Gritt Madla
 
-<h3>Gestaltung, Realisierung</h3>
-H. Buske, Grafik-Agentur <a href="http://www.pixel-mix.de">www.pixel-mix.de</a><br>
-<br>
-<br>
-<h3>Haftung für Inhalte</h3>
+Steuer-Nr.: 086/247/05603
+
+### Gestaltung, Realisierung
+
+H. Buske, Grafik-Agentur [www.pixel-mix.de](http://www.pixel-mix.de)
+
+### Haftung für Inhalte
+
 Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt.
 Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
 können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für
@@ -31,8 +32,10 @@ Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon
 unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem
 Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei
 Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte
-umgehend entfernen.<br><br>
-<h3>Haftung für Links</h3>
+umgehend entfernen.
+
+### Haftung für Links
+
 Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren
 Inhalte wir keinen Einfluss haben. Deshalb können wir für diese
 fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte
@@ -42,8 +45,10 @@ auf mögliche Rechtsverstöße überprüft. Rechtswidrige
 Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente
 inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte
 einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen
-werden wir derartige Links umgehend entfernen.<br><br>
-<h3>Urheberrecht</h3>
+werden wir derartige Links umgehend entfernen.
+
+### Urheberrecht
+
 Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten
 unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und
 jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen
@@ -52,8 +57,5 @@ und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen
 Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden,
 werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche
 gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis.
-Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.<br>
-<em>Nachweis Fotos</em>: AktivPhysio <br>
-<br>
-
-<br>
+Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.\
+*Nachweis Fotos*: AktivPhysio
