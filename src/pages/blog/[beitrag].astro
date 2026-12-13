@@ -1,0 +1,45 @@
+---
+import { beitraege, blogMonat } from '../../blog';
+import Site from '../../layouts/Site.astro';
+import Fotogalerie from '../../components/Fotogalerie.astro';
+import { sitePath } from '../../site-path';
+
+export async function getStaticPaths() {
+  return Promise.all(beitraege.map(async ({ slug, title, monat, bilder, render }) => ({
+    params: { beitrag: slug },
+    props: { title, monat, bilder, text: await render() },
+  })));
+}
+
+const { title, monat, bilder, text } = Astro.props;
+---
+<Site title={title}>
+  <article class="wrap section">
+    <header class="beitragskopf">
+      <a href={sitePath('/blog.html')}>← Zum Blog</a>
+      <time datetime={monat}>{blogMonat(monat)}</time>
+      <h1>{title}</h1>
+    </header>
+    <div class="beitragstext">
+      <Fragment set:html={text} />
+    </div>
+    <Fotogalerie {bilder} />
+  </article>
+</Site>
+
+<style>
+  .beitragskopf a {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+  .beitragskopf time {
+    color: var(--accent);
+    display: block;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+  }
+  .beitragstext {
+    margin-bottom: 2rem;
+    max-width: 62ch;
+  }
+</style>

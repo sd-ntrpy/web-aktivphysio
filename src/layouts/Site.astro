@@ -8,8 +8,14 @@ const menu = [
   ['/physiotherapie.html', 'Physiotherapie'],
   ['/osteopathie.html', 'Osteopathie'],
   ['/team.html', 'Team'],
+  ['/blog.html', 'Blog'],
   ['/kontakt.html', 'Kontakt'],
 ];
+function aktuellerMenupunkt(href: string) {
+  if (Astro.url.pathname === sitePath(href)) return 'page';
+  if (href === '/blog.html' && Astro.url.pathname.startsWith(sitePath('/blog/'))) return 'location';
+}
+
 const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
 const canonicalPath = process.env.ASTRO_SITE_URL ? pathname : pathname.replace(/\.html$/, '');
 const canonical = new URL(canonicalPath, Astro.site);
@@ -29,7 +35,7 @@ const canonical = new URL(canonicalPath, Astro.site);
       <div class="wrap header-inner">
         <a class="brand" href={sitePath('/')}>Aktiv<span>Physio</span><small>Praxis in Güstrow</small></a>
         <nav aria-label="Hauptnavigation">
-          {menu.map(([href, label]) => <a href={sitePath(href)} aria-current={Astro.url.pathname === sitePath(href) ? 'page' : undefined}>{label}</a>)}
+          {menu.map(([href, label]) => <a href={sitePath(href)} aria-current={aktuellerMenupunkt(href)}>{label}</a>)}
         </nav>
         <a class="button button-outline" href={sitePath('/termine.html')}>Termin vereinbaren</a>
       </div>
@@ -39,7 +45,7 @@ const canonical = new URL(canonicalPath, Astro.site);
       <div class="wrap footer-inner">
         <div><strong>AktivPhysio</strong><br />Neukruger Straße 63 · 18273 Güstrow<br /><a href={telephone}>03843 4029794</a></div>
         <nav aria-label="Weitere Seiten">
-          <a href={sitePath('/links_jobs.html')}>Links und Jobs</a><a href={sitePath('/presse.html')}>Presse</a>
+          <a href={sitePath('/links_jobs.html')}>Links und Jobs</a>
           <a href={sitePath('/impressum.html')}>Impressum</a><a href={sitePath('/datenschutz.html')}>Datenschutz</a>
         </nav>
       </div>

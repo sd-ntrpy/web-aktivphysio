@@ -1,0 +1,42 @@
+---
+import { beitraege } from '../blog';
+import BlogKarte from '../components/BlogKarte.astro';
+import Site from '../layouts/Site.astro';
+
+const [neuester, ...weitere] = beitraege;
+---
+<Site title="Blog">
+  <section class="wrap section blog">
+    <h1>Blog</h1>
+    {neuester && <section aria-labelledby="neuester-beitrag">
+      <h2 id="neuester-beitrag">Neuester Beitrag</h2>
+      <BlogKarte slug={neuester.slug} titel={neuester.title} monat={neuester.monat}
+        titelbild={neuester.titelbild} auszug={neuester.auszug} hervorgehoben />
+    </section>}
+    {weitere.length > 0 && <section aria-labelledby="weitere-beitraege">
+      <h2 id="weitere-beitraege">Weitere Beiträge</h2>
+      <ul class="blogliste">
+        {weitere.map(({ slug, title, monat, titelbild, auszug }) => (
+          <li><BlogKarte {slug} titel={title} {monat} {titelbild} {auszug} /></li>
+        ))}
+      </ul>
+    </section>}
+  </section>
+</Site>
+
+<style>
+  .blog section + section {
+    margin-top: clamp(2rem, 5vw, 3.75rem);
+  }
+  .blog section h2 {
+    font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+    margin-bottom: 1rem;
+  }
+  .blogliste {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

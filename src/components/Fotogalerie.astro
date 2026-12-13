@@ -1,0 +1,148 @@
+---
+import { sitePath } from '../site-path';
+
+interface Props {
+  bilder: { src: string; alt: string }[];
+}
+
+const { bilder } = Astro.props;
+---
+<section data-fotogalerie aria-labelledby="galerie">
+  <h2 id="galerie">Fotogalerie</h2>
+  <ul class="galerie">
+    {bilder.map(({ src, alt }) => (
+      <li>
+        <a href={sitePath(src)} data-galeriebild aria-label={`${alt} in voller Größe öffnen`}>
+          <img src={sitePath(src)} alt={alt} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <dialog aria-labelledby="bildansicht">
+    <div class="dialogkopf">
+      <h2 id="bildansicht">Fotogalerie</h2>
+      <form method="dialog">
+        <button class="button button-outline" type="submit" autofocus>Schließen</button>
+      </form>
+    </div>
+    <figure>
+      <img data-vollbild alt="" />
+      <figcaption data-bildtext aria-live="polite"></figcaption>
+    </figure>
+    {bilder.length > 1 && <div class="steuerung">
+      <button class="button button-outline" type="button" data-bild-zurueck>← Vorheriges Foto</button>
+      <button class="button button-outline" type="button" data-bild-weiter>Nächstes Foto →</button>
+    </div>}
+  </dialog>
+</section>
+
+<script>
+  for (const galerie of document.querySelectorAll('[data-fotogalerie]')) {
+    const dialog = galerie.querySelector('dialog');
+    const bild = galerie.querySelector<HTMLImageElement>('[data-vollbild]');
+    const bildtext = galerie.querySelector('[data-bildtext]');
+    const links = Array.from(galerie.querySelectorAll<HTMLAnchorElement>('[data-galeriebild]'));
+    if (!dialog || !bild || !bildtext || !links.length) continue;
+
+    let position = 0;
+    const anzeigen = (index: number) => {
+      position = (index + links.length) % links.length;
+      const link = links[position];
+      const alt = link.querySelector('img')?.alt ?? '';
+      bild.src = link.href;
+      bild.alt = alt;
+      bildtext.textContent = `${position + 1} / ${links.length} · ${alt}`;
+    };
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        anzeigen(index);
+        dialog.showModal();
+      });
+    });
+
+    galerie.querySelector('[data-bild-zurueck]')?.addEventListener('click', () => anzeigen(position - 1));
+    galerie.querySelector('[data-bild-weiter]')?.addEventListener('click', () => anzeigen(position + 1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        anzeigen(position + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+  }
+</script>
+
+<style>
+  .galerie {
+    display: grid;
+    gap: clamp(.6rem, 2vw, 1.1rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .galerie a {
+    border-radius: .55rem;
+    display: block;
+    overflow: hidden;
+  }
+  .galerie a:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .galerie img {
+    aspect-ratio: 3 / 2;
+    background: var(--soft);
+    object-fit: cover;
+    width: 100%;
+  }
+  dialog {
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    color: var(--ink);
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: clamp(.8rem, 3vw, 1.5rem);
+    width: min(52rem, calc(100% - 2rem));
+  }
+  dialog::backdrop {
+    background: rgb(25 47 41 / 78%);
+  }
+  .dialogkopf,
+  .steuerung {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    justify-content: space-between;
+  }
+  .dialogkopf h2 {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    margin: 0;
+  }
+  dialog figure {
+    margin: .85rem 0;
+  }
+  dialog figure img {
+    border-radius: .45rem;
+    height: min(58dvh, 30rem);
+    object-fit: contain;
+    width: 100%;
+  }
+  figcaption {
+    font-size: .9rem;
+    margin-top: .5rem;
+  }
+  dialog button {
+    cursor: pointer;
+    font: inherit;
+    padding: .45rem .7rem;
+  }
+  dialog button:focus-visible {
+    outline: 3px solid #925820;
+    outline-offset: 4px;
+  }
+</style>

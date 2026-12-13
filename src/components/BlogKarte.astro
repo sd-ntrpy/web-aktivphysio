@@ -1,0 +1,97 @@
+---
+import { blogMonat } from '../blog';
+import { sitePath } from '../site-path';
+
+interface Props {
+  slug: string;
+  titel: string;
+  monat: string;
+  titelbild: string;
+  auszug: string;
+  hervorgehoben?: boolean;
+}
+
+const { slug, titel, monat, titelbild, auszug, hervorgehoben = false } = Astro.props;
+---
+<article class:list={['blogkarte', { hervorgehoben }]}>
+  <a href={sitePath(`/blog/${slug}.html`)}>
+    <img src={sitePath(titelbild)} alt="" loading={hervorgehoben ? 'eager' : 'lazy'} decoding="async" />
+    <div class="kartentext">
+      <time datetime={monat}>{blogMonat(monat)}</time>
+      <h3>{titel}</h3>
+      <p>{auszug}</p>
+      <span class="weiterlesen">Beitrag lesen <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .blogkarte a {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .hervorgehoben a {
+    background: var(--soft);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .blogkarte a:hover {
+    border-color: var(--accent);
+  }
+  .blogkarte a:hover h3 {
+    text-decoration: underline;
+  }
+  .blogkarte img {
+    aspect-ratio: 3 / 2;
+    background: var(--soft);
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .kartentext {
+    align-content: center;
+    display: grid;
+    gap: .65rem;
+    padding: clamp(1rem, 3vw, 1.8rem);
+  }
+  .hervorgehoben .kartentext {
+    padding: clamp(1.3rem, 4vw, 2.5rem);
+  }
+  time,
+  .weiterlesen {
+    color: var(--accent);
+    font-size: .9rem;
+  }
+  h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    font-weight: 500;
+    margin: 0;
+  }
+  .hervorgehoben h3 {
+    font-size: clamp(1.85rem, 4vw, 3.1rem);
+  }
+  p {
+    margin: 0;
+    max-width: 47ch;
+  }
+  .weiterlesen {
+    font-weight: 700;
+    margin-top: .25rem;
+  }
+  @media (max-width: 620px) {
+    .blogkarte a,
+    .hervorgehoben a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .blogkarte img {
+      height: auto;
+    }
+  }
+</style>

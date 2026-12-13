@@ -1,0 +1,110 @@
+---
+interface Props {
+  label: string;
+  perView?: number;
+}
+
+const { label, perView = 3 } = Astro.props;
+---
+<section class="karussell" data-carousel aria-label={label} style={`--karten-pro-ansicht: ${perView}`}>
+  <div class="steuerung" data-carousel-controls hidden>
+    <button class="button button-outline" type="button" data-carousel-prev
+      aria-label="Vorherige Karte" disabled>←</button>
+    <button class="button button-outline" type="button" data-carousel-next
+      aria-label="Nächste Karte">→</button>
+  </div>
+  <div class="spur" data-carousel-track tabindex="0">
+    <slot />
+  </div>
+</section>
+
+<script>
+  for (const karussell of document.querySelectorAll('[data-carousel]')) {
+    const spur = karussell.querySelector<HTMLElement>('[data-carousel-track]');
+    const steuerung = karussell.querySelector<HTMLElement>('[data-carousel-controls]');
+    const zurueck = karussell.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const weiter = karussell.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!spur || !steuerung || !zurueck || !weiter) continue;
+
+    const aktualisieren = () => {
+      const ende = spur.scrollWidth - spur.clientWidth;
+      steuerung.hidden = ende <= 1;
+      zurueck.disabled = spur.scrollLeft <= 1;
+      weiter.disabled = spur.scrollLeft >= ende - 1;
+    };
+
+    const verschieben = (richtung: number) => {
+      const erstes = spur.firstElementChild;
+      const zweites = erstes?.nextElementSibling;
+      if (erstes && zweites) {
+        const schritt = zweites.getBoundingClientRect().left - erstes.getBoundingClientRect().left;
+        spur.scrollBy({ left: schritt * richtung });
+      }
+    };
+
+    zurueck.addEventListener('click', () => verschieben(-1));
+    weiter.addEventListener('click', () => verschieben(1));
+    spur.addEventListener('scroll', aktualisieren, { passive: true });
+    new ResizeObserver(aktualisieren).observe(spur);
+    aktualisieren();
+  }
+</script>
+
+<style>
+  .steuerung {
+    display: flex;
+    gap: .5rem;
+    justify-content: end;
+    margin-bottom: .65rem;
+  }
+  .steuerung[hidden] {
+    display: none;
+  }
+  .steuerung button {
+    cursor: pointer;
+    font: inherit;
+    min-width: 2.75rem;
+    padding: .35rem .7rem;
+  }
+  .steuerung button:disabled {
+    cursor: default;
+    opacity: .4;
+  }
+  .steuerung button:focus-visible,
+  .spur:focus-visible {
+    outline: 3px solid #925820;
+    outline-offset: 4px;
+  }
+  .spur {
+    --sichtbar: var(--karten-pro-ansicht);
+    --abstand: 1rem;
+    display: grid;
+    gap: var(--abstand);
+    grid-auto-columns: calc((100% - (var(--sichtbar) - 1) * var(--abstand)) / var(--sichtbar));
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding: .35rem .35rem .65rem;
+    scroll-padding-inline: .35rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--line) transparent;
+  }
+  .spur > :global(*) {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .spur {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (max-width: 760px) {
+    .spur {
+      --sichtbar: min(2, var(--karten-pro-ansicht));
+    }
+  }
+  @media (max-width: 480px) {
+    .spur {
+      --sichtbar: 1;
+    }
+  }
+</style>
